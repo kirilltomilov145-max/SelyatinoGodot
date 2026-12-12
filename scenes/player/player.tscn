@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://bplayer_selyatino_01"]
+
+[ext_resource type="Script" path="res://scripts/player/selyatino_player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/components/interaction_component.gd" id="2_interact"]
+[ext_resource type="Script" path="res://scripts/components/inventory_component.gd" id="3_inventory"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+
+[node name="InteractionComponent" type="RayCast3D" parent="Head/Camera3D"]
+target_position = Vector3(0, 0, -3.2)
+collision_mask = 7
+collide_with_areas = true
+script = ExtResource("2_interact")
+
+[node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D"]
+visible = false
+light_color = Color(0.95, 0.93, 0.85, 1)
+light_energy = 2.5
+spot_range = 25.0
+spot_angle = 35.0
+
+[node name="InventoryComponent" type="Node" parent="."]
+script = ExtResource("3_inventory")

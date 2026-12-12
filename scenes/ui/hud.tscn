@@ -1,0 +1,186 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhud_selyatino_01"]
+
+[ext_resource type="Script" path="res://scripts/ui/selyatino_hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Crosshair" type="ColorRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.8)
+
+[node name="TopLeft" type="PanelContainer" parent="."]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 480.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="TopLeft"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ZoneLabel" type="Label" parent="TopLeft/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+text = "Станция Селятино"
+
+[node name="ObjectiveLabel" type="Label" parent="TopLeft/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Цель: Выйти со станции Селятино и перейти пути"
+
+[node name="TopNotification" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 28.0
+offset_right = 320.0
+offset_bottom = 74.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="NotificationLabel" type="Label" parent="TopNotification"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.95, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="CenterPrompt" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 45.0
+offset_right = 200.0
+offset_bottom = 85.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PromptLabel" type="Label" parent="CenterPrompt"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "[E] Взаимодействовать"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InventoryPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -340.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 320.0
+grow_horizontal = 0
+
+[node name="VBox" type="VBoxContainer" parent="InventoryPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="InventoryPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+text = "ИНВЕНТАРЬ [Tab]"
+
+[node name="InventoryContent" type="Label" parent="InventoryPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 14
+text = "Рюкзак пуст"
+autowrap_mode = 2
+
+[node name="NotePanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -140.0
+offset_right = 300.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="NotePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NoteTitle" type="Label" parent="NotePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.82, 0.45, 1)
+theme_override_font_sizes/font_size = 19
+text = "Записка"
+horizontal_alignment = 1
+
+[node name="NoteBody" type="Label" parent="NotePanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Текст записки..."
+autowrap_mode = 2
+
+[node name="ClosePrompt" type="Label" parent="NotePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "[E / Esc] Закрыть"
+horizontal_alignment = 1
+
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -240.0
+offset_right = 380.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="DialoguePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+text = "Собеседник"
+
+[node name="BodyLabel" type="Label" parent="DialoguePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Реплика..."
+autowrap_mode = 2
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="DialoguePanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
